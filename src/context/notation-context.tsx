@@ -18,8 +18,9 @@ interface NotationContextType {
   ) => { primary: string; secondary: string };
 }
 
-export const NotationContext = createContext<NotationContextType | null>(null);
+const NotationContext = createContext<NotationContextType | null>(null);
 
+export { NotationContext };
 export function NotationProvider({ children }: { children: ReactNode }) {
   const [preferredNotation, setPreferredNotation] = useState<Notation>(
     "solfege"
