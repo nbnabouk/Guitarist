@@ -1,0 +1,25 @@
+---
+description: Core project stack and conventions
+alwaysApply: true
+---
+
+# JFBI Project Stack
+
+- **Next.js 14** – App Router, Server/Client Components
+- **Tailwind CSS 4** – Utility classes, `cn()` for conditional styles
+- **Shadcn UI** – New York style, zinc base, `src/components/ui/`
+- **Supabase** – Auth, DB, `@supabase/ssr` for App Router
+- **Vercel** – Deployment target
+
+## Path Aliases
+
+- `@/components` – React components
+- `@/lib` – Utilities, Supabase clients
+- `@/hooks` – Custom hooks
+- `@/components/ui` – Shadcn UI components
+
+## Conventions
+
+- Use TypeScript for all new code.
+- Use functional components and hooks.
+- Colocate components; extract to `src/components/` when reused.

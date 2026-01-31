@@ -1,0 +1,60 @@
+---
+description: Next.js 14 App Router conventions and patterns
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Next.js 14 App Router
+
+Follow App Router conventions for Next.js 14+.
+
+## Routing & Layouts
+
+- **File-based routing**: Use `src/app/` directory. Folders define routes.
+- **Layouts**: `layout.tsx` wraps child routes and preserves state across navigations.
+- **Pages**: `page.tsx` is the UI for a route. Must export default component.
+- **Loading**: Use `loading.tsx` for route-level loading UI.
+- **Error boundaries**: Use `error.tsx` with `"use client"` for error handling.
+
+## Server vs Client
+
+- **Server Components** (default): No `"use client"`. Fetch data directly, no `useState`/`useEffect`.
+- **Client Components**: Add `"use client"` at top when using hooks, event handlers, or browser APIs.
+
+```tsx
+// Server Component - fetch directly
+export default async function Page() {
+  const data = await fetchData();
+  return <div>{data}</div>;
+}
+
+// Client Component
+"use client";
+import { useState } from "react";
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+}
+```
+
+## Data Fetching
+
+- Prefer Server Components for data fetching when possible.
+- Use `fetch` with caching: `{ cache: "force-cache" }` (default) or `{ next: { revalidate: 60 } }`.
+- For dynamic data: `{ cache: "no-store" }` or `revalidate: 0`.
+
+## Metadata
+
+- Export `metadata` or `generateMetadata` from `layout.tsx` or `page.tsx`.
+
+```tsx
+export const metadata = {
+  title: "Page Title",
+  description: "Page description",
+};
+```
+
+## Dynamic Routes
+
+- Use `[slug]` or `[id]` folders for dynamic segments.
+- Access params: `params` prop (async in Next.js 15+).

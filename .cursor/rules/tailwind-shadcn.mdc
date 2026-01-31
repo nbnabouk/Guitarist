@@ -1,0 +1,37 @@
+---
+description: Tailwind CSS and Shadcn UI patterns
+globs: src/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# Tailwind CSS & Shadcn UI
+
+## Tailwind
+
+- Use utility classes. Prefer composition over custom CSS.
+- Use `cn()` from `@/lib/utils` for conditional classes: `cn("base", condition && "conditional")`.
+
+```tsx
+import { cn } from "@/lib/utils";
+
+<div className={cn("rounded-lg p-4", isActive && "bg-primary")} />
+```
+
+## Shadcn UI
+
+- **Location**: Components in `src/components/ui/`. Add via `npx shadcn@latest add <component>`.
+- **Style**: New York, zinc base, CSS variables in `globals.css`.
+- **Imports**: `import { Button } from "@/components/ui/button"`.
+- **Customization**: Edit component files directly; they are copied, not wrapped.
+- **Icons**: Lucide React (`lucide-react`) per `components.json`.
+
+## Component Patterns
+
+- Extend Shadcn primitives with `className` and spread props.
+- Use `asChild` prop when composition is needed (e.g., `Button` as `Link`).
+
+```tsx
+<Button asChild>
+  <Link href="/dashboard">Dashboard</Link>
+</Button>
+```

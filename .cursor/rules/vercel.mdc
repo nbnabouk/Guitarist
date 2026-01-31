@@ -1,0 +1,34 @@
+---
+description: Vercel deployment and Next.js optimizations
+globs: next.config.*, vercel.json, src/**/*
+alwaysApply: false
+---
+
+# Vercel Deployment
+
+## Compatibility
+
+- Next.js App Router and Vercel are fully compatible. No extra config for basic deploys.
+- Edge Runtime and Serverless Functions work out of the box.
+
+## Environment Variables
+
+- Set in Vercel Dashboard: Project → Settings → Environment Variables.
+- Use `NEXT_PUBLIC_*` for client-exposed vars.
+- Add `SUPABASE_URL`, `SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_*`) for Supabase.
+
+## Optional `vercel.json`
+
+```json
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install"
+}
+```
+
+## Production Checks
+
+- Ensure `output: "standalone"` is not set unless you need it (Vercel uses its own build).
+- Use `next/image` for images; Vercel optimizes them.
+- For Supabase: add your Vercel deployment URL to Supabase Auth → URL Configuration (redirect URLs).
