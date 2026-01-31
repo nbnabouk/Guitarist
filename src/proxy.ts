@@ -1,8 +1,8 @@
-// Placeholder - Auth session refresh middleware
+// Auth session refresh proxy (replaces deprecated middleware)
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 

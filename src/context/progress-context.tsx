@@ -20,7 +20,7 @@ interface ProgressContextType {
   addPoints: (amount: number) => void;
 }
 
-const ProgressContext = createContext<ProgressContextType | null>(null);
+export const ProgressContext = createContext<ProgressContextType | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [streak, setStreak] = useState(0);
